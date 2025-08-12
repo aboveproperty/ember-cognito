@@ -5,7 +5,7 @@ const EmberAddon = require('ember-cli/lib/broccoli/ember-addon');
 module.exports = function (defaults) {
   const app = new EmberAddon(defaults, {
     'ember-simple-auth': {
-      useSessionSetupMethod: true,
+      useSessionSetupMethod: true, // this is only valid for versions <= 5.0.0
     },
   });
 

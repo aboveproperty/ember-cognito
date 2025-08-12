@@ -1,10 +1,12 @@
-import Service, { inject as service } from '@ember/service';
-import CognitoUser from '../utils/cognito-user';
-import { normalizeAttributes } from '../utils/utils';
-import Auth from '@aws-amplify/auth';
 import { set } from '@ember/object';
 import { cancel, later } from '@ember/runloop';
+import Service, { inject as service } from '@ember/service';
+
+import { Auth } from 'aws-amplify';
 import { reject } from 'rsvp';
+
+import CognitoUser from '../utils/cognito-user';
+import { normalizeAttributes } from '../utils/utils';
 
 /**
  * @public
