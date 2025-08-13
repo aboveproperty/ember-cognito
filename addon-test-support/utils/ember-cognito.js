@@ -1,4 +1,4 @@
-import { CognitoUserAttribute } from 'amazon-cognito-identity-js';
+import { CognitoUserAttribute } from '@aws-amplify/auth';
 import EmberObject, { set } from '@ember/object';
 import { typeOf } from '@ember/utils';
 import { resolve } from 'rsvp';

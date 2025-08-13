@@ -1,6 +1,17 @@
-import { Promise } from 'rsvp';
 import EmberObject, { computed } from '@ember/object';
 import { readOnly } from '@ember/object/computed';
+
+import {
+  updatePassword,
+  fetchAuthSession,
+  signOut,
+  fetchUserAttributes,
+  updateUserAttributes,
+  sendUserAttributeVerificationCode,
+  confirmUserAttribute,
+} from 'aws-amplify/auth';
+import { Promise } from 'rsvp';
+
 import { normalizeAttributes } from './utils';
 
 //
@@ -9,6 +20,7 @@ import { normalizeAttributes } from './utils';
 export default class CognitoUser extends EmberObject {
   @computed('user')
   get username() {
+    debugger;
     return this.user.getUsername();
   }
   @readOnly('user.attributes') attributes;
@@ -30,8 +42,8 @@ export default class CognitoUser extends EmberObject {
   }
 
   changePassword(oldPassword, newPassword) {
-    const { auth, user } = this;
-    return auth.changePassword(user, oldPassword, newPassword);
+    debugger;
+    return updatePassword({ oldPassword, newPassword });
   }
 
   deleteAttributes(attributeList) {
@@ -43,42 +55,44 @@ export default class CognitoUser extends EmberObject {
   }
 
   getAttributeVerificationCode(attributeName) {
-    const { auth, user } = this;
-    return auth.verifyUserAttribute(user, attributeName);
+    debugger;
+    return sendUserAttributeVerificationCode({
+      userAttributeKey: attributeName,
+    });
   }
 
   getSession() {
-    return this.auth.currentSession();
+    debugger;
+    return fetchAuthSession();
   }
 
   getUserAttributes() {
-    const { auth, user } = this;
-    return auth.userAttributes(user);
+    debugger;
+    return fetchUserAttributes();
   }
 
   async getUserAttributesHash() {
-    const { auth, user } = this;
-    const result = await auth.userAttributes(user);
+    debugger;
+    const result = await fetchUserAttributes();
     return normalizeAttributes(result, false);
   }
 
   signOut() {
-    return this.auth.signOut();
+    return signOut();
   }
 
   updateAttributes(attributes) {
-    const { auth, user } = this;
     const normalized = normalizeAttributes(attributes);
-    return auth.updateUserAttributes(user, normalized);
+    debugger;
+    return updateUserAttributes({ userAttributes: normalized });
   }
 
   verifyAttribute(attributeName, confirmationCode) {
-    const { auth, user } = this;
-    return auth.verifyUserAttributeSubmit(
-      user,
-      attributeName,
+    debugger;
+    return confirmUserAttribute({
+      userAttributeKey: attributeName,
       confirmationCode,
-    );
+    });
   }
 
   // Non-AWS method

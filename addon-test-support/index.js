@@ -3,10 +3,7 @@ import { set } from '@ember/object';
 import { MockUser } from './utils/ember-cognito';
 import { typeOf } from '@ember/utils';
 import MockAuth from './utils/-mock-auth';
-import {
-  CognitoUser as AWSUser,
-  CognitoUserPool,
-} from 'amazon-cognito-identity-js';
+import { CognitoUser as AWSUser, CognitoUserPool } from '@aws-amplify/auth';
 
 export function newUser(username) {
   const { owner } = getContext();

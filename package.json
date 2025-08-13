@@ -30,8 +30,7 @@
   },
   "dependencies": {
     "@babel/core": "^7.24.4",
-    "amazon-cognito-identity-js": "^5.2.14",
-    "aws-amplify": "^5.3.27",
+    "aws-amplify": "^6.15.5",
     "crypto-browserify": "^3.12.0",
     "ember-auto-import": "^2.7.2",
     "ember-cli-babel": "^8.2.0",

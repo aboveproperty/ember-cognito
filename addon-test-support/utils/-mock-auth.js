@@ -5,7 +5,7 @@ import {
   CognitoIdToken,
   CognitoRefreshToken,
   CognitoUserSession,
-} from 'amazon-cognito-identity-js';
+} from '@aws-amplify/auth';
 
 // Makes a JWT from a payload
 export function makeToken({

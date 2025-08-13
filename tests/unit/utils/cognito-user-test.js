@@ -1,4 +1,4 @@
-import { CognitoUserAttribute } from 'amazon-cognito-identity-js';
+import { CognitoUserAttribute } from '@aws-amplify/auth';
 import { resolve } from 'rsvp';
 import { setupTest } from 'ember-qunit';
 import CognitoUser from 'dummy/utils/cognito-user';

@@ -1,4 +1,5 @@
-import CognitoService from 'ember-cognito/services/cognito';
+import BaseService from 'ember-cognito/services/cognito';
+
 import ENV from '../config/environment';
 
 const cognitoEnv = Object.assign(
@@ -8,9 +9,20 @@ const cognitoEnv = Object.assign(
   ENV.cognito,
 );
 
-export default CognitoService.extend({
-  poolId: cognitoEnv.poolId,
-  clientId: cognitoEnv.clientId,
-  autoRefreshSession: cognitoEnv.autoRefreshSession,
-  authenticationFlowType: cognitoEnv.authenticationFlowType,
-});
+export default class CognitoService extends BaseService {
+  get poolId() {
+    return cognitoEnv.poolId;
+  }
+
+  get clientId() {
+    return cognitoEnv.clientId;
+  }
+
+  get autoRefreshSession() {
+    return cognitoEnv.autoRefreshSession;
+  }
+
+  get authenticationFlowType() {
+    return cognitoEnv.authenticationFlowType;
+  }
+}

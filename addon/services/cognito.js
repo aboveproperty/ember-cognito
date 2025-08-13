@@ -2,7 +2,15 @@ import { set } from '@ember/object';
 import { cancel, later } from '@ember/runloop';
 import Service, { inject as service } from '@ember/service';
 
-import { Auth } from 'aws-amplify';
+import { Amplify } from 'aws-amplify';
+import {
+  confirmSignUp,
+  resetPassword,
+  confirmResetPassword,
+  resendSignUpCode,
+  signUp,
+} from 'aws-amplify/auth';
+
 import { reject } from 'rsvp';
 
 import CognitoUser from '../utils/cognito-user';
@@ -15,7 +23,6 @@ import { normalizeAttributes } from '../utils/utils';
  */
 export default class CognitoService extends Service {
   @service session;
-  auth = Auth;
 
   willDestroy() {
     super.willDestroy(...arguments);
@@ -37,7 +44,10 @@ export default class CognitoService extends Service {
       awsconfig,
     );
 
-    this.auth.configure(params);
+    debugger;
+    Amplify.configure({
+      Auth: params,
+    });
   }
 
   /**
@@ -50,12 +60,15 @@ export default class CognitoService extends Service {
    */
   async signUp(username, password, attributes, validationData) {
     this.configure();
-    const result = await this.auth.signUp({
+    const result = await signUp({
       username,
       password,
-      attributes: normalizeAttributes(attributes),
-      validationData,
+      options: {
+        userAttributes: normalizeAttributes(attributes),
+        validationData,
+      },
     });
+    debugger;
     // Replace the user with a wrapped user.
     result.user = this._setUser(result.user);
     return result;
@@ -69,7 +82,8 @@ export default class CognitoService extends Service {
    */
   confirmSignUp(username, code, options) {
     this.configure();
-    return this.auth.confirmSignUp(username, code, options);
+    debugger;
+    return confirmSignUp({ username, confirmationCode: code, options });
   }
 
   /**
@@ -79,7 +93,8 @@ export default class CognitoService extends Service {
    */
   resendSignUp(username) {
     this.configure();
-    return this.auth.resendSignUp(username);
+    debugger;
+    return resendSignUpCode({ username });
   }
 
   /**
@@ -89,7 +104,8 @@ export default class CognitoService extends Service {
    */
   forgotPassword(username) {
     this.configure();
-    return this.auth.forgotPassword(username);
+    debugger;
+    return resetPassword({ username });
   }
 
   /**
@@ -101,7 +117,12 @@ export default class CognitoService extends Service {
    */
   forgotPasswordSubmit(username, code, newPassword) {
     this.configure();
-    return this.auth.forgotPasswordSubmit(username, code, newPassword);
+    debugger;
+    return confirmResetPassword({
+      username,
+      confirmationCode: code,
+      newPassword,
+    });
   }
 
   /**
@@ -111,6 +132,7 @@ export default class CognitoService extends Service {
     if (!this.autoRefreshSession) {
       return;
     }
+    debugger;
     // Schedule a task for just past when the token expires.
     const now = Math.floor(new Date() / 1000);
     const exp = session.getIdToken().getExpiration();
@@ -144,6 +166,7 @@ export default class CognitoService extends Service {
   async getIdToken() {
     const user = this.user;
     if (user) {
+      debugger;
       const session = await user.getSession();
       return session.getIdToken().getJwtToken();
     } else {
@@ -152,8 +175,9 @@ export default class CognitoService extends Service {
   }
 
   _setUser(awsUser) {
+    debugger;
     // Creates and sets the Cognito user.
-    const user = CognitoUser.create({ auth: this.auth, user: awsUser });
+    const user = CognitoUser.create({ user: awsUser });
     set(this, 'user', user);
     return user;
   }
